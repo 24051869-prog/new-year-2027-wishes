@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy New Year 2027 — Wishes, Fireworks &amp; Keepsake Cards</title>
+  <meta name="description" content="Create, personalize, download, and share luminous Happy New Year 2027 greeting cards with interactive fireworks, live countdown, and glowing sky wishes.">
+  <meta property="og:title" content="Happy New Year 2027 ✨">
+  <meta property="og:description" content="Open your personalized New Year 2027 wish card and celebrate with fireworks.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080b18'/%3E%3Cpath d='M32 8l5.2 16.8L54 30l-16.8 5.2L32 52l-5.2-16.8L10 30l16.8-5.2L32 8z' fill='%23f4d28c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Background Fireworks & Sky Lantern Canvas -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow ambient-glow--gold" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--rose" aria-hidden="true"></div>
+
+  <!-- Minimal Floating Navigation -->
+  <header class="topbar" role="banner">
+    <a class="brand" href="#hero" aria-label="New Year 2027 Home">
+      <svg class="brand-mark" viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+        <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" fill="currentColor"/>
+      </svg>
+      <span>NYE <span class="brand-year">2027</span></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#hero">Countdown</a>
+      <a href="#studio">Wish Studio</a>
+      <a href="#wall">Sky Wishes</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <button type="button" id="toggle-auto-fw" class="icon-btn" aria-pressed="true" title="Toggle ambient fireworks">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>
+          <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+        </svg>
+        <span class="btn-label">Fireworks</span>
+      </button>
+      <button type="button" id="toggle-sound" class="icon-btn" aria-pressed="false" title="Toggle subtle chime audio">
+        <svg id="sound-icon-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <path d="M23 9l-6 6M17 9l6 6"/>
+        </svg>
+        <svg id="sound-icon-on" class="hidden" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14"/>
+        </svg>
+        <span class="btn-label sr-only">Toggle sound</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="eyebrow" id="hero-eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span id="hero-eyebrow-text">Counting down to midnight · Tap anywhere for fireworks</span>
+        </div>
+
+        <h1 id="hero-title" class="hero-title">
+          <span class="hero-kicker" id="hero-kicker">Welcome to</span>
+          <span class="hero-year">2027</span>
+        </h1>
+
+        <p class="hero-subtitle" id="hero-subtitle">
+          Here is to softer mornings, bolder dreams, and the people who make every chapter worth celebrating.
+        </p>
+
+        <!-- Shared Wish Spotlight (visible when opened via ?to=... or ?msg=... URL) -->
+        <div id="shared-spotlight" class="shared-spotlight hidden" role="region" aria-label="Personal New Year greeting">
+          <div class="spotlight-badge">A Personal Wish For You</div>
+          <p class="spotlight-to" id="spotlight-to"></p>
+          <blockquote class="spotlight-msg" id="spotlight-msg"></blockquote>
+          <p class="spotlight-from" id="spotlight-from"></p>
+          <div class="spotlight-actions">
+            <button type="button" id="spotlight-open-card" class="btn btn-primary btn-sm">Open Keepsake Card</button>
+            <button type="button" id="spotlight-reply" class="btn btn-ghost btn-sm">Send a Wish Back</button>
+          </div>
+        </div>
+
+        <!-- Countdown Grid -->
+        <div class="countdown-wrap" id="countdown-wrap" aria-label="Countdown to January 1, 2027">
+          <div class="countdown-grid" role="timer" aria-live="off">
+            <div class="time-tile">
+              <span class="time-value" id="cd-days">00</span>
+              <span class="time-label">Days</span>
+            </div>
+            <span class="time-sep" aria-hidden="true">:</span>
+            <div class="time-tile">
+              <span class="time-value" id="cd-hours">00</span>
+              <span class="time-label">Hours</span>
+            </div>
+            <span class="time-sep" aria-hidden="true">:</span>
+            <div class="time-tile">
+              <span class="time-value" id="cd-minutes">00</span>
+              <span class="time-label">Minutes</span>
+            </div>
+            <span class="time-sep" aria-hidden="true">:</span>
+            <div class="time-tile">
+              <span class="time-value" id="cd-seconds">00</span>
+              <span class="time-label">Seconds</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Midnight Banner (shown when countdown finishes or previewed) -->
+        <div class="midnight-banner hidden" id="midnight-banner" aria-live="polite">
+          <span class="midnight-pill">Happy New Year 2027</span>
+          <p>The clock has turned. May this new year bring warmth, clarity, and wonder.</p>
+        </div>
+
+        <div class="hero-cta">
+          <a href="#studio" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+            </svg>
+            Create a Wish Card
+          </a>
+          <button type="button" id="btn-salvo" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/>
+            </svg>
+            Launch Fireworks
+          </button>
+          <button type="button" id="btn-preview-midnight" class="btn btn-ghost">
+            Preview Midnight
+          </button>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#studio" aria-label="Scroll to Wish Card Studio">
+        <span>Scroll to personalize</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </a>
+    </section>
+
+    <!-- Wish Card Studio Section -->
+    <section id="studio" class="section studio" aria-labelledby="studio-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Wish Card Studio</p>
+          <h2 id="studio-title" class="section-title">Craft a Keepsake New Year Greeting</h2>
+          <p class="section-desc">
+            Personalize your card, pick a midnight palette, then copy a shareable link or download a high-resolution image for WhatsApp, Instagram, or email.
+          </p>
+        </div>
+
+        <div class="studio-grid">
+          <!-- Controls Panel -->
+          <form class="studio-controls glass-panel" id="wish-form" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="input-to">To (Recipient)</label>
+                <input type="text" id="input-to" name="to" maxlength="40" placeholder="e.g., Priya, Mom &amp; Dad, Team" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="input-from">From (Your Name)</label>
+                <input type="text" id="input-from" name="from" maxlength="40" placeholder="e.g., Alex" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Wish Tone</span>
+              <div class="pill-group" id="tone-pills" role="radiogroup" aria-label="Wish tone">
+                <button type="button" class="pill active" data-tone="friends" role="radio" aria-checked="true">Friends</button>
+                <button type="button" class="pill" data-tone="family" role="radio" aria-checked="false">Family</button>
+                <button type="button" class="pill" data-tone="love" role="radio" aria-checked="false">Love</button>
+                <button type="button" class="pill" data-tone="work" role="radio" aria-checked="false">Work</button>
+                <button type="button" class="pill" data-tone="inspirational" role="radio" aria-checked="false">Inspiring</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-header">
+                <label for="input-msg">Your New Year Message</label>
+                <button type="button" id="btn-shuffle-wish" class="text-btn">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+                  </svg>
+                  Shuffle idea
+                </button>
+              </div>
+              <textarea id="input-msg" name="msg" rows="4" maxlength="260" placeholder="Write a heartfelt wish for 2027..."></textarea>
+              <div class="field-meta">
+                <span id="msg-hint">Tip: keep it warm and specific.</span>
+                <span id="msg-count">0 / 260</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Card Theme</span>
+              <div class="swatch-group" id="theme-swatches" role="radiogroup" aria-label="Card theme">
+                <button type="button" class="swatch active" data-theme="midnight-gold" role="radio" aria-checked="true">
+                  <span class="swatch-dot swatch-dot--gold"></span>
+                  <span>Midnight Gold</span>
+                </button>
+                <button type="button" class="swatch" data-theme="rose-champagne" role="radio" aria-checked="false">
+                  <span class="swatch-dot swatch-dot--rose"></span>
+                  <span>Rose Champagne</span>
+                </button>
+                <button type="button" class="swatch" data-theme="emerald-gala" role="radio" aria-checked="false">
+                  <span class="swatch-dot swatch-dot--emerald"></span>
+                  <span>Emerald Gala</span>
+                </button>
+                <button type="button" class="swatch" data-theme="starlight-violet" role="radio" aria-checked="false">
+                  <span class="swatch-dot swatch-dot--violet"></span>
+                  <span>Starlight Violet</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="action-grid">
+              <button type="button" id="btn-copy-link" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/>
+                  <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/>
+                </svg>
+                Copy Share Link
+              </button>
+              <button type="button" id="btn-download-card" class="btn btn-secondary">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                </svg>
+                Download PNG
+              </button>
+              <button type="button" id="btn-copy-text" class="btn btn-ghost">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                Copy Text
+              </button>
+              <button type="button" id="btn-fullscreen-card" class="btn btn-ghost">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+                Present Card
+              </button>
+            </div>
+          </form>
+
+          <!-- Live Card Preview -->
+          <div class="preview-stage">
+            <div class="card-tilt-wrap" id="card-tilt-wrap">
+              <article class="wish-card" id="wish-card" data-theme="midnight-gold" aria-label="Live preview of your New Year 2027 greeting card">
+                <div class="card-sheen" aria-hidden="true"></div>
+                <div class="card-frame" aria-hidden="true">
+                  <svg class="corner corner-tl" viewBox="0 0 36 36" fill="none"><path d="M2 34V10C2 5.6 5.6 2 10 2h24M8 24V12c0-2.2 1.8-4 4-4h12" stroke="currentColor" stroke-width="1.2"/></svg>
+                  <svg class="corner corner-tr" viewBox="0 0 36 36" fill="none"><path d="M2 34V10C2 5.6 5.6 2 10 2h24M8 24V12c0-2.2 1.8-4 4-4h12" stroke="currentColor" stroke-width="1.2"/></svg>
+                  <svg class="corner corner-bl" viewBox="0 0 36 36" fill="none"><path d="M2 34V10C2 5.6 5.6 2 10 2h24M8 24V12c0-2.2 1.8-4 4-4h12" stroke="currentColor" stroke-width="1.2"/></svg>
+                  <svg class="corner corner-br" viewBox="0 0 36 36" fill="none"><path d="M2 34V10C2 5.6 5.6 2 10 2h24M8 24V12c0-2.2 1.8-4 4-4h12" stroke="currentColor" stroke-width="1.2"/></svg>
+                </div>
+
+                <div class="card-top">
+                  <span class="card-seal" aria-hidden="true">✦</span>
+                  <span class="card-occasion">HAPPY NEW YEAR</span>
+                  <span class="card-year">2027</span>
+                </div>
+
+                <div class="card-body">
+                  <p class="card-to" id="preview-to">Dear Friend,</p>
+                  <p class="card-message" id="preview-msg"></p>
+                </div>
+
+                <div class="card-footer">
+                  <div class="card-divider" aria-hidden="true"></div>
+                  <p class="card-from" id="preview-from">With warmth &amp; cheer</p>
+                  <span class="card-tone-tag" id="preview-tone">Friends</span>
+                </div>
+              </article>
+            </div>
+            <p class="preview-caption">Move your cursor over the card for a subtle foil shimmer. Downloads cleanly at 1200×675 px.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sky Wishes / Lantern Wall Section -->
+    <section id="wall" class="section wall" aria-labelledby="wall-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Sky Wishes Wall</p>
+          <h2 id="wall-title" class="section-title">Release a Wish into 2027</h2>
+          <p class="section-desc">
+            Add a hope, gratitude note, or New Year intention. Each wish lights a glowing lantern that floats across your night sky and stays saved right in your browser.
+          </p>
+        </div>
+
+        <form id="wall-form" class="wall-form glass-panel" novalidate>
+          <div class="wall-form-grid">
+            <div class="field">
+              <label for="wall-wish">Your 2027 wish or intention</label>
+              <input type="text" id="wall-wish" maxlength="160" placeholder="e.g., Travel somewhere new and stay curious all year..." required>
+            </div>
+            <div class="field wall-author-field">
+              <label for="wall-author">Signed by (optional)</label>
+              <input type="text" id="wall-author" maxlength="32" placeholder="Anonymous">
+            </div>
+            <button type="submit" class="btn btn-primary wall-submit">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 19V5M5 12l7-7 7 7"/>
+              </svg>
+              Release Lantern
+            </button>
+          </div>
+        </form>
+
+        <div class="wall-grid" id="wall-grid" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Made with sparkle for <strong>2027</strong> · Click anywhere in the sky to launch fireworks.</p>
+      <a href="#hero" class="footer-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Keepsake Card Modal -->
+  <div id="card-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Full screen New Year 2027 wish card">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-content">
+      <button type="button" id="modal-close" class="modal-close" aria-label="Close full-screen card">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+      <div id="modal-card-slot"></div>
+      <div class="modal-actions">
+        <button type="button" id="modal-celebrate" class="btn btn-primary btn-sm">Launch Celebration</button>
+        <button type="button" id="modal-download" class="btn btn-secondary btn-sm">Download PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
